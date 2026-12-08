@@ -113,6 +113,17 @@ export function renderImpactWithHighlights(text: string) {
   });
 }
 
+export type ProjectCategory =
+  | "Enterprise"
+  | "Mobile"
+  | "Commerce"
+  | "O2O"
+  | "Financial"
+  | "Design System"
+  | "Brand";
+
+export type ProjectFilterOption = "All" | ProjectCategory;
+
 export interface ProjectItem {
   id: string;
   num: string;
@@ -120,6 +131,7 @@ export interface ProjectItem {
   subtitle: string;
   categoryFlow: string;
   keyword: string;
+  categories: ProjectCategory[];
   client: string;
   period: string;
   period2?: string;          // ← 선택. 재직·프리랜서 두 단계 있을 때
@@ -151,13 +163,14 @@ export const PROJECTS_DATA: ProjectItem[] = [
     subtitle: "Workflow Automation Platform",
     categoryFlow: "Brand → Product → System",
     keyword: "Enterprise · Workflow Automation",
+    categories: ["Enterprise", "Design System", "Brand"],
     client: "도전하는사람들",
     period: "2025.11 ~ 2026.04",
     serviceType: "Workflow Automation Platform",
-    role: "Product Design · Brand & Design System",
+    role: "Product Design · AI Prototyping · Brand & Design System",
     description: "Trigger / Action 기반의 복잡한 비즈니스 로직을 비전문가도 직관적으로 구성할 수 있는 워크플로우 자동화 플랫폼을 설계했습니다.",
     challenge: "복잡한 엔터프라이즈 자동화 로직과 설정 과정으로 인해 사용자가 워크플로우의 연결 관계와 실행 상태를 직관적으로 파악하기 어려웠고, 신규 제품으로서 일관된 브랜드와 UI 기준도 필요한 상황이었습니다.",
-    approach: "Trigger / Action 기반의 워크플로우 구조와 노드 편집 경험을 설계하고, 생성 → 실행 → 모니터링의 핵심 플로우를 Hi-Fi Prototype으로 구체화했습니다. 동시에 브랜드 아이덴티티와 디자인 시스템을 구축해 제품 전반의 UX/UI 기준을 일관되게 적용했습니다.",
+    approach: "Trigger / Action 기반의 워크플로우 구조와 노드 편집 경험을 설계하고, 생성 → 실행 → 모니터링의 핵심 플로우를 AI 기반 도구를 활용한 Hi-Fi Prototype으로 구체화했습니다. 동시에 브랜드 아이덴티티와 디자인 시스템을 구축해 제품 전반의 UX/UI 기준을 일관되게 적용했습니다.",
     outcome: "브랜드 아이덴티티부터 Workflow UX, Hi-Fi Prototype, 디자인 시스템까지 신규 제품의 디자인 기반을 구축하고 실제 서비스 출시로 연결했습니다.",
     story: {
       problem: {
@@ -169,7 +182,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
         steps: [
           { step: "01", title: "BRAND & LOGIC", desc: "브랜드 아이덴티티 정립\nTrigger / Action 로직 정의" },
           { step: "02", title: "CANVAS UX", desc: "Drag & Drop 노드 편집\n인터랙티브 캔버스 설계" },
-          { step: "03", title: "PROTOTYPE", desc: "생성, 실행, 모니터링\nHi-Fi 인터랙션 구체화" },
+          { step: "03", title: "AI PROTOTYPE", desc: "생성, 실행, 모니터링\nAI 기반 Hi-Fi 인터랙션 구체화" },
           { step: "04", title: "DESIGN SYSTEM", desc: "UI 원칙 및 토큰 정의\n제품 컴포넌트 체계화" },
         ],
       },
@@ -190,12 +203,12 @@ export const PROJECTS_DATA: ProjectItem[] = [
       { label: "EXECUTION" },
       { label: "MONITOR" },
     ],
-    tags: ["Workflow_Automation", "Interactive_Canvas", "Drag_and_Drop", "Design_System", "Prototype"],
+    tags: ["Workflow_Automation", "Interactive_Canvas", "Drag_and_Drop", "Design_System", "AI_Prototype"],
     thumbnail: imgLogin,
     isFeatured: true,
     slides: [
       { src: imgLogin, alt: "Login", tabLabel: "Login & Brand", title: "브랜드의 시각적 기준을 제품 경험까지 연결", caption: "Brand Identity와 Product UI가 분리되지 않도록 시각적 기준 확장" },
-      { src: imgWorkflow, alt: "Workflow Builder", tabLabel: "Workflow Builder", title: "Drag & Drop으로 Workflow를 구성하다", caption: "Node 선택 / 연결 / 설정 / 실행 인터랙션을 Hi-Fi 프로토타입으로 빠르게 구체화" },
+      { src: imgWorkflow, alt: "Workflow Builder", tabLabel: "Workflow Builder", title: "Drag & Drop으로 Workflow를 구성하다", caption: "Node 선택 / 연결 / 설정 / 실행 인터랙션을 AI 기반 Hi-Fi 프로토타입으로 빠르게 구체화" },
       { src: imgDashboard, alt: "Dashboard", tabLabel: "Dashboard", title: "자동화의 생성 / 실행 / 모니터링을 하나의 흐름으로", caption: "Trigger / Action 기반 복잡한 자동화 로직을 사용자가 직접 구성하고 상태 확인" },
       { src: imgSettings, alt: "Monitoring", tabLabel: "Monitoring", title: "실시간 연계 상태 및 데이터 흐름 모니터링", caption: "메시지 로그, API 로그, 트랜잭션 처리 상태를 실시간으로 확인하는 모니터링 콘솔" },
       { src: imgDoolinkerDS, alt: "Design System", tabLabel: "Design System", title: "Design Principles에서 Component까지 — 확장 가능한 UI 기준", caption: "FLOW / SIMPLICITY / FLEXIBILITY 3개 핵심 원칙 기반 Foundations 및 제품 컴포넌트 가이드라인 구축" },
@@ -208,13 +221,14 @@ export const PROJECTS_DATA: ProjectItem[] = [
     subtitle: "일본 미즈호(MIZUHO) 은행 사내 포털",
     categoryFlow: "IA → Permission → System",
     keyword: "Financial",
+    categories: ["Enterprise", "Financial", "Design System"],
     client: "도전하는사람들",
     period: "2026.03 ~ 2026.04",
     serviceType: "MIZUHO Bank Enterprise Portal",
-    role: "Product Design · Design System",
+    role: "Product Design · AI Prototyping · Design System",
     description: "일본 미즈호(MIZUHO) 은행 사내 포털의 정보구조와 역할 및 권한 기반 접근 체계를 설계하여 사용자 역할별 안전하고 명확한 접근 경험을 구현했습니다.",
     challenge: "다수의 금융 서비스와 대용량 트랜잭션 모듈이 분산되어 있어 역할별 접근 권한과 데이터 구조가 복잡했고, 여러 업무 영역을 명확히 구분하면서도 일관되게 사용할 UI 기준이 필요했습니다.",
-    approach: "사용자 역할과 권한을 기준으로 포털 IA를 재구성하고, 대용량 금융 데이터를 위한 공통 Data Grid 패턴을 설계했습니다. 각 업무 모듈별 식별 색상을 정의해 진입 시 헤더에 적용하고, 디자인 토큰과 공통 컴포넌트 기반의 디자인 시스템을 구축했습니다.",
+    approach: "사용자 역할과 권한을 기준으로 포털 IA를 재구성하고, 대용량 금융 데이터를 위한 공통 Data Grid 패턴을 설계했습니다. 각 업무 모듈별 식별 색상을 정의해 진입 시 헤더에 적용하고, 디자인 토큰과 공통 컴포넌트 기반의 디자인 시스템을 구축하고, AI 기반 도구를 활용해 프로토타입을 제작하며 역할별 화면 흐름을 구체화했습니다.",
     outcome: "권한 기반의 포털 구조와 공통 UI 기준을 정립해 여러 금융 모듈에서 재사용 가능한 제품 구조와 디자인 시스템의 확장 기반을 마련했습니다.",
     story: {
       problem: {
@@ -263,6 +277,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     subtitle: "Multi-Product UX Architecture & Direction (2025.01~07)",
     categoryFlow: "Product Analysis → UX Architecture → Integrated UX",
     keyword: "Enterprise",
+    categories: ["Enterprise"],
     client: "스펙트라",
     period: "2025.01 ~ 2025.07",
     serviceType: "Enterprise Multi-Product Platform",
@@ -316,13 +331,14 @@ export const PROJECTS_DATA: ProjectItem[] = [
     subtitle: "우리금융캐피탈 B2B 수주 DWorks Hi-Fi Prototype (2025.08~09)",
     categoryFlow: "Financial Spec → 3-Panel Layout → Hi-Fi Prototype",
     keyword: "Financial · Enterprise",
+    categories: ["Enterprise", "Financial"],
     client: "스펙트라",
     period: "2025.08 ~ 2025.09",
     serviceType: "Financial Enterprise Hi-Fi Prototype",
-    role: "Lead Product Designer · Hi-Fi Prototyping",
+    role: "Lead Product Designer · AI Hi-Fi Prototyping",
     description: "스펙트라 퇴사 후 프리랜서(2025.08~09)로 참여하여, 우리금융캐피탈 B2B 제안을 위한 Hi-Fi Prototype을 납품했으며, 복잡한 상담 및 금융 업무 요구사항을 실제 업무 흐름을 확인할 수 있는 인터랙션으로 구체화했습니다.",
     challenge: "우리금융캐피탈의 복잡한 금융 심사, 상담, 오토론 업무 요구사항을 충족하고, 도입 시 실제 운영 환경을 직관적으로 확인할 수 있는 실서비스 수준의 Hi-Fi Prototype이 필요했습니다.",
-    approach: "실제 상담원과 파트너, AI 챗봇이 유기적으로 연동되는 LiveTalk 대화 화면을 설계하고, 우측 패널에 참여자 정보, 할 일(To-do), 대화 이력을 통합해 실제 업무 흐름을 확인할 수 있는 Hi-Fi Prototype으로 구체화했습니다.",
+    approach: "실제 상담원과 파트너, AI 챗봇이 유기적으로 연동되는 LiveTalk 대화 화면을 설계하고, 우측 패널에 참여자 정보, 할 일(To-do), 대화 이력을 통합해 실제 업무 흐름을 확인할 수 있는 Hi-Fi Prototype으로 AI 기반 도구를 활용해 구체화했습니다.",
     outcome: "우리금융캐피탈 B2B 제안을 위한 Hi-Fi Prototype을 납품했으며, 복잡한 상담 및 금융 업무 요구사항을 실제 업무 흐름을 확인할 수 있는 인터랙션으로 구체화했습니다.",
     story: {
       problem: {
@@ -335,7 +351,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
           { step: "01", title: "FINANCIAL SPEC", desc: "오토론, 금융 심사\n업무 요구사항 분석" },
           { step: "02", title: "AI WORKFLOW", desc: "챗봇 → 상담원 → 파트너\n다자간 연동 흐름 설계" },
           { step: "03", title: "3-PANEL LAYOUT", desc: "참여자, 할 일, 이력을\n통합한 3열 작업 공간" },
-          { step: "04", title: "WINNING PROTOTYPE", desc: "실제 데이터 기반의\n정밀 인터랙션 구현" },
+          { step: "04", title: "AI PROTOTYPE", desc: "AI 기반 도구를 활용한\n실서비스급 정밀 인터랙션 구현" },
         ],
       },
       result: {
@@ -354,7 +370,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
       { label: "3-PANEL LAYOUT" },
       { label: "WINNING PROTOTYPE" },
     ],
-    tags: ["Financial_Enterprise", "B2B_Winning", "Hi_Fi_Prototype", "Woori_Capital", "Freelance"],
+    tags: ["Financial_Enterprise", "B2B_Winning", "AI_Hi_Fi_Prototype", "Woori_Capital", "Freelance"],
     thumbnail: imgDworksHiFiWoori,
     slides: [
       { src: imgDworksHiFiWoori, alt: "우리금융캐피탈 B2B 수주용 DWorks Hi-Fi Prototype", tabLabel: "Hi-Fi Prototype", title: "우리금융캐피탈 — B2B 수주를 위한 DWorks Hi-Fi Prototype", caption: "퇴사 후 프리랜서(2025.08~09) 지원 / AI 챗봇, 상담원, 파트너 협업 및 우측 할일/이력 패널을 망라한 실서비스급 인터랙티브 화면" },
@@ -367,6 +383,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     subtitle: "Unified Communication Platform — Product Direction & Hi-Fi Prototype (2024)",
     categoryFlow: "Problem → Structure → Hi-Fi Prototype",
     keyword: "Enterprise",
+    categories: ["Enterprise"],
     client: "스펙트라",
     period: "2024.09 ~ 2024.10",
     serviceType: "Unified Enterprise Platform",
@@ -420,6 +437,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     subtitle: "Multi-Product Design System (Figma Variables & Components 26)",
     categoryFlow: "Foundation → Token Variables → Components 26",
     keyword: "Design System",
+    categories: ["Enterprise", "Design System"],
     client: "스펙트라",
     period: "2024.01 ~ 2024.06",
     serviceType: "Enterprise Design System",
@@ -474,6 +492,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     subtitle: "Desktop Web (React) & Mobile PWA Collaboration Platform (2023)",
     categoryFlow: "Desktop Web (React) · Mobile PWA · Multi-User",
     keyword: "Enterprise",
+    categories: ["Enterprise", "Mobile", "Brand"],
     client: "스펙트라",
     period: "2023.01 ~ 2023.12",
     serviceType: "Desktop React Platform & Mobile PWA",
@@ -526,6 +545,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     subtitle: "Enterprise DX Rebranding & Official Corporate Website (2023)",
     categoryFlow: "DX Vision → Logo Redesign → Brand Guide → Official Web",
     keyword: "Brand Identity",
+    categories: ["Enterprise", "Brand"],
     client: "스펙트라",
     period: "2023.06 ~ 2023.12",
     serviceType: "Enterprise DX Rebranding & Web",
@@ -577,6 +597,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     subtitle: "Customer Support Dashboard & Component Modularization (2022~2023)",
     categoryFlow: "UX개선 → Component → Design QA",
     keyword: "Enterprise",
+    categories: ["Enterprise"],
     client: "스펙트라",
     period: "2022.10 ~ 2023.06",
     serviceType: "Customer Support Dashboard",
@@ -630,6 +651,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     subtitle: "Kids Fashion Niche Rebranding & Multi-Channel Growth (2019~2022)",
     categoryFlow: "Niche Concept → Lovely Mood Rebranding → 14x Traffic → Growth",
     keyword: "Commerce",
+    categories: ["Commerce", "Brand"],
     client: "어스투",
     period: "2019.08 ~ 2022.09",
     serviceType: "E-Commerce Multi-Channel Brand",
@@ -683,6 +705,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     subtitle: "Social Dating & Matching Mobile App (iOS · Android)",
     categoryFlow: "Social Dating · Card Matching · Native App",
     keyword: "Mobile · Dating App",
+    categories: ["Mobile"],
     client: "다임",
     period: "2017.08 ~ 2018.03",
     serviceType: "Social Dating Native App",
@@ -735,6 +758,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     subtitle: "LMS Edutech Platform & Admin System (Web · Mobile · Publishing)",
     categoryFlow: "Branding → Web (72p) → Admin/Mobile (62p) → Publishing",
     keyword: "Enterprise · LMS",
+    categories: ["Enterprise", "Mobile", "Brand"],
     client: "한미랩",
     period: "2017.03 ~ 2017.07",
     serviceType: "Edutech LMS & Admin System",
@@ -788,6 +812,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     subtitle: "Commerce & Mobile Magazine Native App (iOS · Android)",
     categoryFlow: "Code Commerce · Magazine · Mobile App",
     keyword: "O2O Commerce",
+    categories: ["Mobile", "Commerce", "O2O"],
     client: "인포뱅크",
     period: "2015.12 ~ 2016.02",
     serviceType: "Code Commerce & Magazine App",
@@ -841,6 +866,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
     subtitle: "Commerce Native Mobile App (Android)",
     categoryFlow: "Mobile Commerce · Native App",
     keyword: "Mobile Commerce",
+    categories: ["Mobile", "Commerce", "Brand"],
     client: "인포뱅크",
     period: "2014.04 ~ 2015.01",
     serviceType: "Commerce Native App (Android)",
@@ -893,8 +919,9 @@ export const PROJECTS_DATA: ProjectItem[] = [
     subtitle: "삼성화재 모바일 멤버십 UI/UX (2014)",
     categoryFlow: "Membership Service · Mobile UX",
     keyword: "Financial · Mobile",
+    categories: ["Financial", "Mobile"],
     client: "인포뱅크",
-    period: "2014.10 ~ 2014.12",
+    period: "2014.11 ~ 2014.12",
     serviceType: "Mobile Web & App UX/UI Design",
     role: "UX/UI Design",
     description: "삼성화재 모바일 멤버십 서비스의 핵심 사용성 동선(충전, 전송, 내역 확인)을 구조화하고 시각적 위계를 최적화했습니다.",
@@ -1257,7 +1284,7 @@ function CaseStudyDialog({
                   backgroundColor: "rgba(0, 0, 0, 0.52)",
                   backdropFilter: "blur(4px)",
                   color: "#FFFFFF",
-                  
+
                   fontSize: "11px",
                   fontWeight: 700,
                   padding: "4px 10px",
@@ -1297,7 +1324,7 @@ function CaseStudyDialog({
                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = "rgba(0, 0, 0, 0.48)"; }}
               >
                 <svg width="8" height="14" viewBox="0 0 8 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M7 1L1 7L7 13" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M7 1L1 7L7 13" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
             )}
@@ -1329,7 +1356,7 @@ function CaseStudyDialog({
                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = "rgba(0, 0, 0, 0.48)"; }}
               >
                 <svg width="8" height="14" viewBox="0 0 8 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M1 1L7 7L1 13" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M1 1L7 7L1 13" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
             )}
@@ -1362,7 +1389,7 @@ function CaseStudyDialog({
               >
                 <span
                   style={{
-                    
+
                     fontSize: isMobile ? "12px" : "13px",
                     fontWeight: 700,
                     color: "#FFFFFF",
@@ -1753,73 +1780,73 @@ function CaseStudyDialog({
           </div>
         </div>
       </div>
-    
-    {/* 🌟 이미지 라이트박스 줌 뷰어 모달 */}
-    {zoomedImage && (
-      <div
-        role="dialog"
-        aria-modal="true"
-        className="no-print"
-        style={{
-          position: "fixed",
-          top: 0,
-          left: 0,
-          width: "100vw",
-          height: "100vh",
-          backgroundColor: "rgba(10, 12, 16, 0.9)",
-          backdropFilter: "blur(8px)",
-          WebkitBackdropFilter: "blur(8px)",
-          zIndex: 2000,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          cursor: "zoom-out",
-          animation: "fadeIn 0.25s ease-out",
-        }}
-        onClick={() => setZoomedImage(null)}
-      >
-        {/* 닫기 버튼 */}
-        <button
-          onClick={() => setZoomedImage(null)}
+
+      {/* 🌟 이미지 라이트박스 줌 뷰어 모달 */}
+      {zoomedImage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="no-print"
           style={{
-            position: "absolute",
-            top: "24px",
-            right: "24px",
-            width: "44px",
-            height: "44px",
-            borderRadius: "50%",
-            backgroundColor: "rgba(255, 255, 255, 0.15)",
-            color: "#FFFFFF",
-            border: "none",
-            cursor: "pointer",
-            fontSize: "20px",
+            position: "fixed",
+            top: 0,
+            left: 0,
+            width: "100vw",
+            height: "100vh",
+            backgroundColor: "rgba(10, 12, 16, 0.9)",
+            backdropFilter: "blur(8px)",
+            WebkitBackdropFilter: "blur(8px)",
+            zIndex: 2000,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            transition: "background-color 0.15s ease",
-            zIndex: 2010,
+            cursor: "zoom-out",
+            animation: "fadeIn 0.25s ease-out",
           }}
-          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.3)"}
-          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.15)"}
+          onClick={() => setZoomedImage(null)}
         >
-          ✕
-        </button>
-        
-        <img
-          src={zoomedImage}
-          alt="Zoomed View"
-          style={{
-            maxWidth: "94vw",
-            maxHeight: "92vh",
-            objectFit: "contain",
-            borderRadius: "4px",
-            boxShadow: "0 25px 60px -15px rgba(0, 0, 0, 0.7)",
-            animation: "fadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1)",
-          }}
-        />
-      </div>
-    )}
-  </div>
+          {/* 닫기 버튼 */}
+          <button
+            onClick={() => setZoomedImage(null)}
+            style={{
+              position: "absolute",
+              top: "24px",
+              right: "24px",
+              width: "44px",
+              height: "44px",
+              borderRadius: "50%",
+              backgroundColor: "rgba(255, 255, 255, 0.15)",
+              color: "#FFFFFF",
+              border: "none",
+              cursor: "pointer",
+              fontSize: "20px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              transition: "background-color 0.15s ease",
+              zIndex: 2010,
+            }}
+            onMouseEnter={(e) => e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.3)"}
+            onMouseLeave={(e) => e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.15)"}
+          >
+            ✕
+          </button>
+
+          <img
+            src={zoomedImage}
+            alt="Zoomed View"
+            style={{
+              maxWidth: "94vw",
+              maxHeight: "92vh",
+              objectFit: "contain",
+              borderRadius: "4px",
+              boxShadow: "0 25px 60px -15px rgba(0, 0, 0, 0.7)",
+              animation: "fadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1)",
+            }}
+          />
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -1834,8 +1861,9 @@ export function WorkSection({
   onClearSelectedProject?: () => void;
 }) {
   const isMobile = w < 768;
-  const [activeKeyword, setActiveKeyword] = useState<string>("ALL");
+  const [activeCategory, setActiveCategory] = useState<ProjectFilterOption>("All");
   const [selectedModalProject, setSelectedModalProject] = useState<ProjectItem | null>(null);
+  const filterButtonRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   // 🌟 외부(타임라인 클릭)에서 프로젝트 ID 유입 시 동적으로 상세 모달 오픈
   useEffect(() => {
@@ -1863,29 +1891,50 @@ export function WorkSection({
     }
   };
 
-  const keywords = [
-    "ALL",
+  const filterCategories: ProjectFilterOption[] = [
+    "All",
     "Enterprise",
-    "Financial",
-    "Commerce",
-    "Brand & Design",
     "Mobile",
+    "Commerce",
+    "O2O",
+    "Financial",
+    "Design System",
+    "Brand",
   ];
 
-  // ── Projects Hierarchy (Top 3 Featured Showcase → Other Works with Interactive Filter) ──
+  // ── Projects Hierarchy (Top 3 Featured Showcase + Other Works with Unified Category Filter) ──
   const top3Ids = ["doolinker", "intranet", "dworks-integrated-product"];
   const top3Projects = PROJECTS_DATA.filter((p) => top3Ids.includes(p.id));
   const otherProjects = PROJECTS_DATA.filter((p) => !top3Ids.includes(p.id));
 
-  const matchesKeyword = (p: ProjectItem): boolean => {
-    if (activeKeyword === "ALL") return true;
-    if (activeKeyword === "Brand & Design") {
-      return p.keyword.includes("Brand") || p.keyword.includes("Design");
-    }
-    return p.keyword.includes(activeKeyword);
+  const matchesCategory = (p: ProjectItem): boolean => {
+    if (activeCategory === "All") return true;
+    return p.categories.includes(activeCategory);
   };
 
-  const filteredOtherProjects: ProjectItem[] = otherProjects.filter(matchesKeyword);
+  const filteredTop3Projects: ProjectItem[] = top3Projects.filter(matchesCategory);
+  const filteredOtherProjects: ProjectItem[] = otherProjects.filter(matchesCategory);
+  const filteredTotalCount = filteredTop3Projects.length + filteredOtherProjects.length;
+
+  const handleFilterKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    let nextIdx: number | null = null;
+    if (e.key === "ArrowRight") {
+      nextIdx = (idx + 1) % filterCategories.length;
+    } else if (e.key === "ArrowLeft") {
+      nextIdx = (idx - 1 + filterCategories.length) % filterCategories.length;
+    } else if (e.key === "Home") {
+      nextIdx = 0;
+    } else if (e.key === "End") {
+      nextIdx = filterCategories.length - 1;
+    }
+
+    if (nextIdx !== null) {
+      e.preventDefault();
+      const targetCategory = filterCategories[nextIdx];
+      setActiveCategory(targetCategory);
+      filterButtonRefs.current[nextIdx]?.focus();
+    }
+  };
 
   return (
     <section
@@ -1920,235 +1969,273 @@ export function WorkSection({
         </p>
       </div>
 
-      {/* ── 2. TOP 3 FEATURED PROJECTS (안정적인 좌측 정보 / 우측 썸네일 일관 에디토리얼 쇼케이스) ──────────── */}
-      <div className="no-print" style={{ display: "flex", flexDirection: "column", gap: isMobile ? "24px" : "32px", marginBottom: isMobile ? "48px" : "68px" }}>
-        {top3Projects.map((project) => (
-          <div
-            key={project.id}
-            className="project-card"
-            style={{
-              cursor: "pointer",
-              padding: 0,
-              overflow: "hidden",
-              display: "grid",
-              gridTemplateColumns: isMobile ? "1fr" : "1fr 1.15fr",
-              minHeight: isMobile ? "auto" : "360px",
-              backgroundColor: "#F8F9FA",
-            }}
-            onClick={() => setSelectedModalProject(project)}
-          >
-            {/* 👈 Left Column: Detailed Info */}
-            <div
-              style={{
-                padding: isMobile ? "24px 20px" : "32px 36px",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-                gap: isMobile ? "16px" : "20px",
-                backgroundColor: "#F8F9FA",
-              }}
-            >
-              <div>
-                {/* Badge & Category */}
-                <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "10px" }}>
-                  <span style={{ fontSize: "11px", fontWeight: 900, color: "#2563EB", letterSpacing: "0.08em" }}>
-                    CASE {project.num}
-                  </span>
-                  <span style={{ color: "#D1D5DB", fontSize: "11px", fontWeight: 300 }}>/</span>
-                  <span style={{ fontSize: "11px", color: "#6B7280", fontWeight: 700, letterSpacing: "0.04em" }}>
-                    {project.keyword.toUpperCase()}
-                  </span>
-                </div>
-
-                {/* Title */}
-                <h3
-                  style={{
-                    fontSize: isMobile ? "22px" : "clamp(24px, 2.2vw, 30px)",
-                    fontWeight: 900,
-                    color: "#111111",
-                    margin: "0 0 10px 0",
-                    letterSpacing: "-0.03em",
-                    lineHeight: 1.15,
-                  }}
-                >
-                  {project.title}
-                </h3>
-
-                {/* Subtitle / Description */}
-                <p
-                  style={{
-                    fontSize: isMobile ? "13px" : "14.5px",
-                    color: "#4B5563",
-                    lineHeight: 1.6,
-                    margin: "0 0 16px 0",
-                    fontWeight: 500,
-                    wordBreak: "keep-all",
-                  }}
-                >
-                  {project.description}
-                </p>
-
-                {/* Role Tags */}
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
-                  {project.role.split(" · ").map((r) => (
-                    <span
-                      key={r}
-                      style={{
-                        fontSize: "11px",
-                        fontWeight: 700,
-                        color: "#374151",
-                        backgroundColor: "#FFFFFF",
-                        border: "1px solid #E5E7EB",
-                        padding: "3.5px 11px",
-                        borderRadius: "9999px",
-                        boxShadow: "0 1px 2px rgba(0, 0, 0, 0.04)",
-                      }}
-                    >
-                      {r}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Bottom Row: Period & CTA */}
-              <div
+      {/* ── Unified Category Filter Bar & Filtered Count ─────────────────────────────────────────────── */}
+      <div
+        className="no-print"
+        style={{
+          display: "flex",
+          flexDirection: isMobile ? "column" : "row",
+          alignItems: isMobile ? "flex-start" : "center",
+          justifyContent: "space-between",
+          gap: isMobile ? "12px" : "20px",
+          paddingBottom: isMobile ? "20px" : "24px",
+          marginBottom: isMobile ? "24px" : "36px",
+          borderBottom: "1px solid #E5E7EB",
+        }}
+      >
+        <div
+          role="group"
+          aria-label="프로젝트 카테고리 필터"
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: isMobile ? "6px" : "8px",
+            width: isMobile ? "100%" : "auto",
+            maxWidth: "100%",
+          }}
+        >
+          {filterCategories.map((category, idx) => {
+            const isSelected = activeCategory === category;
+            return (
+              <button
+                key={category}
+                ref={(el) => {
+                  filterButtonRefs.current[idx] = el;
+                }}
+                type="button"
+                className="project-filter-chip"
+                aria-pressed={isSelected}
+                onClick={() => setActiveCategory(category)}
+                onKeyDown={(e) => handleFilterKeyDown(e, idx)}
                 style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  borderTop: "1px solid #E5E7EB",
-                  paddingTop: "14px",
+                  fontSize: isMobile ? "12px" : "13px",
+                  fontWeight: 700,
+                  padding: isMobile ? "6px 13px" : "7px 16px",
+                  borderRadius: "9999px",
+                  border: isSelected ? "1px solid #111111" : "1px solid #E5E7EB",
+                  backgroundColor: isSelected ? "#111111" : "#F8F9FA",
+                  color: isSelected ? "#FFFFFF" : "#4B5563",
+                  cursor: "pointer",
+                  whiteSpace: "nowrap",
+                  transition: "background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease",
+                }}
+                onMouseEnter={(e) => {
+                  if (!isSelected) {
+                    e.currentTarget.style.backgroundColor = "#E5E7EB";
+                    e.currentTarget.style.color = "#111111";
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  if (!isSelected) {
+                    e.currentTarget.style.backgroundColor = "#F8F9FA";
+                    e.currentTarget.style.color = "#4B5563";
+                  }
                 }}
               >
-                <span style={{ fontSize: "12px", color: "#9CA3AF", fontWeight: 600 }}>
-                  {project.period.replace("~", "—")}
-                </span>
-                <span
-                  className="view-case-link"
+                {category}
+              </button>
+            );
+          })}
+        </div>
+
+        <span
+          aria-live="polite"
+          style={{
+            fontSize: isMobile ? "12px" : "13px",
+            fontWeight: 700,
+            color: "#6B7280",
+            whiteSpace: "nowrap",
+            flexShrink: 0,
+          }}
+        >
+          {activeCategory === "All" ? (
+            <>
+              <strong style={{ color: "#111111", fontWeight: 800 }}>{filteredTotalCount}</strong> Projects
+            </>
+          ) : (
+            <>
+              <strong style={{ color: "#2563EB", fontWeight: 800 }}>{filteredTotalCount}</strong> / {PROJECTS_DATA.length} Projects
+            </>
+          )}
+        </span>
+      </div>
+
+      {/* ── 2. TOP 3 FEATURED PROJECTS (안정적인 좌측 정보 / 우측 썸네일 일관 에디토리얼 쇼케이스) ──────────── */}
+      {filteredTop3Projects.length > 0 && (
+        <div className="no-print" style={{ display: "flex", flexDirection: "column", gap: isMobile ? "24px" : "32px", marginBottom: filteredOtherProjects.length > 0 ? (isMobile ? "48px" : "68px") : "0px" }}>
+          {filteredTop3Projects.map((project) => (
+            <div
+              key={project.id}
+              className="project-card"
+              style={{
+                cursor: "pointer",
+                padding: 0,
+                overflow: "hidden",
+                display: "grid",
+                gridTemplateColumns: isMobile ? "1fr" : "1fr 1.15fr",
+                minHeight: isMobile ? "auto" : "360px",
+                backgroundColor: "#F8F9FA",
+              }}
+              onClick={() => setSelectedModalProject(project)}
+            >
+              {/* 👈 Left Column: Detailed Info */}
+              <div
+                style={{
+                  padding: isMobile ? "24px 20px" : "32px 36px",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                  gap: isMobile ? "16px" : "20px",
+                  backgroundColor: "#F8F9FA",
+                }}
+              >
+                <div>
+                  {/* Badge & Category */}
+                  <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "10px" }}>
+                    <span style={{ fontSize: "11px", fontWeight: 900, color: "#2563EB", letterSpacing: "0.08em" }}>
+                      CASE {project.num}
+                    </span>
+                    <span style={{ color: "#D1D5DB", fontSize: "11px", fontWeight: 300 }}>/</span>
+                    <span style={{ fontSize: "11px", color: "#6B7280", fontWeight: 700, letterSpacing: "0.04em" }}>
+                      {project.keyword.toUpperCase()}
+                    </span>
+                  </div>
+
+                  {/* Title */}
+                  <h3
+                    style={{
+                      fontSize: isMobile ? "22px" : "clamp(24px, 2.2vw, 30px)",
+                      fontWeight: 900,
+                      color: "#111111",
+                      margin: "0 0 10px 0",
+                      letterSpacing: "-0.03em",
+                      lineHeight: 1.15,
+                    }}
+                  >
+                    {project.title}
+                  </h3>
+
+                  {/* Subtitle / Description */}
+                  <p
+                    style={{
+                      fontSize: isMobile ? "13px" : "14.5px",
+                      color: "#4B5563",
+                      lineHeight: 1.6,
+                      margin: "0 0 16px 0",
+                      fontWeight: 500,
+                      wordBreak: "keep-all",
+                    }}
+                  >
+                    {project.description}
+                  </p>
+
+                  {/* Role Tags */}
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+                    {project.role.split(" · ").map((r) => (
+                      <span
+                        key={r}
+                        style={{
+                          fontSize: "11px",
+                          fontWeight: 700,
+                          color: "#374151",
+                          backgroundColor: "#FFFFFF",
+                          border: "1px solid #E5E7EB",
+                          padding: "3.5px 11px",
+                          borderRadius: "9999px",
+                          boxShadow: "0 1px 2px rgba(0, 0, 0, 0.04)",
+                        }}
+                      >
+                        {r}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Bottom Row: Period & CTA */}
+                <div
                   style={{
-                    fontSize: "13px",
-                    color: "#2563EB",
-                    fontWeight: 800,
-                    display: "inline-flex",
+                    display: "flex",
                     alignItems: "center",
-                    gap: "6px",
+                    justifyContent: "space-between",
+                    borderTop: "1px solid #E5E7EB",
+                    paddingTop: "14px",
                   }}
                 >
-                  View Case
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </span>
+                  <span style={{ fontSize: "12px", color: "#9CA3AF", fontWeight: 600 }}>
+                    {project.period.replace("~", "—")}
+                  </span>
+                  <span
+                    className="view-case-link"
+                    style={{
+                      fontSize: "13px",
+                      color: "#2563EB",
+                      fontWeight: 800,
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "6px",
+                    }}
+                  >
+                    View Case
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </div>
               </div>
-            </div>
 
-            {/* 👉 Right Column: Full-Bleed Thumbnail Image */}
-            <div
-              className="card-thumb"
-              style={{
-                width: "100%",
-                height: "100%",
-                minHeight: isMobile ? "240px" : "100%",
-                borderRadius: isMobile ? "0 0 14px 14px" : "0 14px 14px 0",
-                border: "none",
-                borderLeft: isMobile ? "none" : "1px solid #E5E7EB",
-                borderTop: isMobile ? "1px solid #E5E7EB" : "none",
-                overflow: "hidden",
-                backgroundColor: "#F8F9FA",
-                position: "relative",
-              }}
-            >
-              <img
-                src={project.thumbnail}
-                alt={project.title}
-                loading="lazy"
+              {/* 👉 Right Column: Full-Bleed Thumbnail Image */}
+              <div
+                className="card-thumb"
                 style={{
                   width: "100%",
                   height: "100%",
-                  objectFit: "cover",
-                  objectPosition: "top center",
-                  display: "block",
+                  minHeight: isMobile ? "240px" : "100%",
+                  borderRadius: isMobile ? "0 0 14px 14px" : "0 14px 14px 0",
+                  border: "none",
+                  borderLeft: isMobile ? "none" : "1px solid #E5E7EB",
+                  borderTop: isMobile ? "1px solid #E5E7EB" : "none",
+                  overflow: "hidden",
+                  backgroundColor: "#F8F9FA",
+                  position: "relative",
                 }}
-              />
+              >
+                <img
+                  src={project.thumbnail}
+                  alt={project.title}
+                  loading="lazy"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    objectPosition: "top center",
+                    display: "block",
+                  }}
+                />
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
 
-      {/* ── 3. OTHER SELECTED WORKS (필터 칩과 함께 자연스럽게 탐색하는 3열 그리드) ─────────────────────── */}
-      {otherProjects.length > 0 && (
+      {/* ── 3. OTHER SELECTED WORKS (3열 그리드) ─────────────────────────────────────────────────────── */}
+      {filteredOtherProjects.length > 0 && (
         <div className="no-print">
-          {/* Sub-label & Filter Chips Header Row */}
-          <div
-            style={{
-              display: "flex",
-              flexDirection: isMobile ? "column" : "row",
-              alignItems: isMobile ? "flex-start" : "center",
-              justifyContent: "space-between",
-              gap: isMobile ? "14px" : "20px",
-              marginBottom: "24px",
-            }}
-          >
-            <span
-              style={{
-                fontSize: "11px",
-                fontWeight: 700,
-                color: "#9CA3AF",
-                letterSpacing: "0.12em",
-                textTransform: "uppercase",
-              }}
-            >
-              OTHER SELECTED WORKS
-            </span>
-
-            {/* Interactive Keyword Chips Filter */}
-            <div
-              style={{
-                display: "flex",
-                gap: "6px",
-                overflowX: "auto",
-                WebkitOverflowScrolling: "touch",
-                paddingBottom: "2px",
-                maxWidth: "100%",
-              }}
-            >
-              {keywords.map((kw) => {
-                const isSelected = activeKeyword === kw;
-                return (
-                  <button
-                    key={kw}
-                    onClick={() => setActiveKeyword(kw)}
-                    style={{
-                      fontSize: isMobile ? "11px" : "12px",
-                      fontWeight: 700,
-                      padding: "5px 13px",
-                      borderRadius: "9999px",
-                      border: isSelected ? "1px solid #111111" : "1px solid #E5E7EB",
-                      backgroundColor: isSelected ? "#111111" : "#F8F9FA",
-                      color: isSelected ? "#FFFFFF" : "#4B5563",
-                      cursor: "pointer",
-                      whiteSpace: "nowrap",
-                      transition: "all 0.15s ease",
-                    }}
-                    onMouseEnter={(e) => {
-                      if (!isSelected) {
-                        e.currentTarget.style.backgroundColor = "#E5E7EB";
-                        e.currentTarget.style.color = "#111111";
-                      }
-                    }}
-                    onMouseLeave={(e) => {
-                      if (!isSelected) {
-                        e.currentTarget.style.backgroundColor = "#F8F9FA";
-                        e.currentTarget.style.color = "#4B5563";
-                      }
-                    }}
-                  >
-                    {kw}
-                  </button>
-                );
-              })}
+          {/* Sub-label */}
+          {filteredTop3Projects.length > 0 && (
+            <div style={{ marginBottom: "24px" }}>
+              <span
+                style={{
+                  fontSize: "11px",
+                  fontWeight: 700,
+                  color: "#9CA3AF",
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                }}
+              >
+                OTHER SELECTED WORKS
+              </span>
             </div>
-          </div>
+          )}
 
           {/* 3-Column Compact Cards Grid */}
           <div
@@ -2336,8 +2423,8 @@ export function WorkSection({
                         printSlides.length === 1
                           ? "1fr"
                           : printSlides.length === 3
-                          ? "repeat(3, 1fr)"
-                          : "repeat(2, 1fr)",
+                            ? "repeat(3, 1fr)"
+                            : "repeat(2, 1fr)",
                       gap: "14px",
                       marginBottom: "28px",
                       pageBreakInside: "avoid",

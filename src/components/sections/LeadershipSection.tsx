@@ -84,7 +84,7 @@ export function LeadershipSection({ w }: { w: number }) {
             제품을 직접 설계하며, 디자인의 기준까지 만들어왔습니다.
           </p>
           <p className="leadership-desc-p" style={{ fontSize: isMobile ? "14px" : "16px", color: "rgba(255, 255, 255, 0.75)", lineHeight: 1.8, margin: 0 }}>
-            Senior Product Designer로 제품 설계를 담당하면서 제품 방향 제안, 디자인 리뷰, 디자인 시스템 구축과 협업 조율까지 실무 기반의 디자인 리딩을 수행했습니다.
+            제품 설계와 함께 제품 방향 제안, 디자인 리뷰, 디자인 시스템 구축 및 협업 조율을 담당하며 실무 기반의 디자인 리딩을 수행했습니다.
           </p>
         </div>
 

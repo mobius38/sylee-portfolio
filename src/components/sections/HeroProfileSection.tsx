@@ -74,14 +74,15 @@ export function HeroProfileSection({
       year: "2026",
       items: [
         { date: "2026.04", title: "MIZUHO 은행 사내포털 설계 (IA, 권한, 컴포넌트)", projectId: "intranet" },
-        { date: "2026.01", title: "DO.LiNKER Workflow 생성, 실행, 모니터링 UX 설계", projectId: "doolinker" },
+        { date: "2026.02", title: "DO.LINKER 디자인 시스템 구축 및 컴포넌트 라이브러리 설계", projectId: "doolinker" },
+        { date: "2026.01", title: "DO.LINKER Workflow 생성, 실행, 모니터링 UX 설계", projectId: "doolinker" },
       ],
     },
     {
       year: "2025",
       items: [
         { date: "2025.12", title: "Trigger/Action 기반 Workflow Builder UX 설계", projectId: "doolinker" },
-        { date: "2025.11", title: "DO.LiNKER 브랜드 아이덴티티(BI) 수립", projectId: "doolinker" },
+        { date: "2025.11", title: "DO.LINKER 브랜드 아이덴티티(BI) 수립", projectId: "doolinker" },
         { date: "2025.09", title: "우리금융캐피탈 B2B 수주용 DWorks Hi-Fi Prototype 완성", projectId: "dworks-woori-capital" },
         { date: "2025.07", title: "DWorks 멀티 프로덕트 통합 UX 아키텍처 설계 완료", projectId: "dworks-integrated-product" },
       ],
@@ -109,7 +110,7 @@ export function HeroProfileSection({
     {
       year: "2019–22",
       items: [
-        { date: "2019.06", title: "샬러브(SHALUV) 이커머스 D2C 브랜딩 및 13개 채널 확장", projectId: "commerce-shaluv" },
+        { date: "2019.08", title: "샬러브(SHALUV) 이커머스 D2C 브랜딩 및 13개 채널 확장", projectId: "commerce-shaluv" },
       ],
     },
     {
@@ -123,8 +124,8 @@ export function HeroProfileSection({
       year: "2011–16",
       items: [
         { date: "2015.12", title: "HELLO LINK 지면 연계 숫자 코드 커머스 앱", projectId: "mobile-hellolink" },
-        { date: "2014.10", title: "삼성화재 모바일 멤버십 서비스 UI/UX 설계", projectId: "mobile-samsungfire" },
-        { date: "2014.04", title: "NH바로바로마켓 모바일 커머스 전면 리뉴얼", projectId: "mobile-nh" },
+        { date: "2014.11", title: "삼성화재 모바일 멤버십 서비스 UI/UX 설계", projectId: "mobile-samsungfire" },
+        { date: "2014.04", title: "NH바로바로마켓 모바일 커머스 운영 및 전면 리뉴얼", projectId: "mobile-nh" },
         { date: "2011.08", title: "네이티브 앱 iOS/Android UI 가이드 수립" },
       ],
     },
@@ -273,7 +274,7 @@ export function HeroProfileSection({
               maxWidth: "800px",
             }}
           >
-            복잡한 비즈니스 로직을 구조화하고, 확장 가능한 디자인 시스템과 프로토타입으로 제품의 방향을 만듭니다.
+            복잡한 서비스와 사용자 흐름을 구조화하고, 디자인 시스템과 프로토타입을 통해 제품 경험을 구체화합니다.
           </p>
         </div>
 
@@ -304,7 +305,7 @@ export function HeroProfileSection({
               SPECIALTY
             </span>
             <span style={{ fontSize: "14.5px", fontWeight: 800, color: "#111111" }}>
-              B2B Enterprise · UX Architecture
+              UX Architecture · Design System
             </span>
           </div>
           <div>
@@ -408,7 +409,7 @@ export function HeroProfileSection({
                   fontWeight: 500,
                 }}
               >
-                비즈니스 복잡도가 높은 워크플로우 자동화, 사내 다중 권한 포털의 정보구조(IA)와 업무 흐름을 직관적인 사용자 태스크 플로우로 단순화합니다.
+                다양한 서비스의 복잡한 요구사항을 정보구조(IA)와 사용자 흐름으로 정리하고, 사용 목적에 맞는 제품 경험을 설계합니다.
               </p>
             </div>
 
@@ -520,7 +521,7 @@ export function HeroProfileSection({
                   fontWeight: 500,
                 }}
               >
-                실서비스에 가까운 Hi-Fi Prototype을 설계해 복잡한 인터랙션과 요구사항을 검증하고 제품 경험을 구체화합니다.
+                Hi-Fi Prototype과 AI 기반 도구를 활용해 복잡한 인터랙션과 사용자 흐름을 구체화하고, 제품의 구현 가능성을 검토합니다.
               </p>
             </div>
           </div>
